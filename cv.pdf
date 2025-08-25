@@ -1,0 +1,80 @@
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.units import inch
+from reportlab.lib import colors
+
+# إنشاء ملف PDF
+cv_filename = "/mnt/data/cv.pdf"
+doc = SimpleDocTemplate(cv_filename, pagesize=(595.27,841.89), rightMargin=50, leftMargin=50, topMargin=50, bottomMargin=50)
+
+# أنماط النصوص
+styles = getSampleStyleSheet()
+styles.add(ParagraphStyle(name="MyHeading1", fontSize=16, leading=20, spaceAfter=10, textColor=colors.HexColor("#00ff6a"), alignment=1))
+styles.add(ParagraphStyle(name="MyHeading2", fontSize=12, leading=14, spaceAfter=8, textColor=colors.HexColor("#00ff6a")))
+styles.add(ParagraphStyle(name="NormalJustify", fontSize=11, leading=14, alignment=4))
+
+# محتوى السيرة الذاتية
+content = []
+
+# الاسم والعنوان
+content.append(Paragraph("Bashar Kobass", styles["MyHeading1"]))
+content.append(Paragraph("طالب تقنية معلومات (IT) - جامعة العلوم الحديثة", styles["Normal"]))
+content.append(Paragraph("متدرب في معهد PiMaster - Full Stack Web Developer", styles["Normal"]))
+content.append(Spacer(1, 12))
+
+# التعليم
+content.append(Paragraph("التعليم", styles["MyHeading2"]))
+edu_data = [
+    ["2021 - الآن", "بكالوريوس تقنية المعلومات - جامعة العلوم الحديثة"],
+    ["2018 - 2021", "الثانوية العامة - القسم العلمي"]
+]
+edu_table = Table(edu_data, colWidths=[100, 350])
+edu_table.setStyle(TableStyle([
+    ('BACKGROUND', (0,0), (-1,0), colors.HexColor("#1a1f27")),
+    ('TEXTCOLOR',(0,0),(-1,0),colors.white),
+    ('ALIGN',(0,0),(-1,-1),'LEFT'),
+    ('FONTNAME', (0,0),(-1,-1),'Helvetica'),
+    ('FONTSIZE', (0,0),(-1,-1),11),
+    ('BOTTOMPADDING', (0,0),(-1,-1),6),
+]))
+content.append(edu_table)
+content.append(Spacer(1, 12))
+
+# الخبرة
+content.append(Paragraph("الخبرة العملية", styles["MyHeading2"]))
+exp_data = [
+    ["2024 - الآن", "متدرب - معهد PiMaster، Full Stack Web Developer"],
+]
+exp_table = Table(exp_data, colWidths=[100, 350])
+exp_table.setStyle(TableStyle([
+    ('BACKGROUND', (0,0), (-1,0), colors.HexColor("#1a1f27")),
+    ('TEXTCOLOR',(0,0),(-1,0),colors.white),
+    ('ALIGN',(0,0),(-1,-1),'LEFT'),
+    ('FONTNAME', (0,0),(-1,-1),'Helvetica'),
+    ('FONTSIZE', (0,0),(-1,-1),11),
+    ('BOTTOMPADDING', (0,0),(-1,-1),6),
+]))
+content.append(exp_table)
+content.append(Spacer(1, 12))
+
+# المهارات
+content.append(Paragraph("المهارات", styles["MyHeading2"]))
+skills = """
+<ul>
+<li>HTML, CSS, JavaScript</li>
+<li>Full Stack Web Development</li>
+<li>تصميم واجهات المستخدم (UI/UX)</li>
+<li>قواعد البيانات MySQL</li>
+<li>إدارة المشاريع والعمل الجماعي</li>
+</ul>
+"""
+content.append(Paragraph(skills, styles["NormalJustify"]))
+content.append(Spacer(1, 12))
+
+# ختام
+content.append(Paragraph("البريد الإلكتروني: example@mail.com | الهاتف: +967-000-000-000", styles["Normal"]))
+
+# بناء الملف
+doc.build(content)
+
+cv_filename

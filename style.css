@@ -1,0 +1,421 @@
+/* ========== إعدادات عامة ========== */
+:root{
+  --bg: #0b0f16;
+  --fg: #ffffff;
+  --muted: #a7b0be;
+  --accent: #00ff6a;      /* الأخضر الفاقع */
+  --accent-2: #00d85a;    /* للتدرّج الخفيف */
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+/* روابط عامة */
+a{color:inherit;text-decoration:none}
+
+/* حاويات مسافة لأقسام لاحقة (اختياري) */
+.spacer{height:40vh}
+
+/* ========== شريط التنقل ========== */
+.navbar{
+  position: fixed;
+  left: 0; top: 0;
+  width: 100%;
+  padding: 25px 9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  background: transparent;
+
+  /* إخفاء مبدئي ليظهر بعد الستارة */
+  visibility: hidden;
+  opacity: 0;
+  animation: showContent 1.5s linear forwards;
+  animation-delay: 1.2s;
+}
+
+.logo{
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.nav-list{
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+
+.nav-list li{ margin-left: 35px; }
+.nav-list a{
+  font-size: 20px;
+  font-weight: 500;
+  transition: color .5s;
+}
+.nav-list li.active a,
+.nav-list a:hover{ color: var(--accent); }
+
+/* ========== ستارة الخلفية (Bars Animation) ========== */
+.bars-animation{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  z-index: -1; /* توضع خلف كل شيء */
+}
+.bar{
+  flex: 1 1 0;
+  height: 100%;
+  background: var(--bg);
+  transform: translateY(-100%);
+  animation: showBars .5s ease-out forwards;
+  animation-delay: calc(0.1s * var(--i));
+}
+
+@keyframes showBars{
+  100%{ transform: translateY(0%); }
+}
+
+/* ========== قسم Home ========== */
+.home{
+  min-height: 100vh;
+  padding: 100px 9% 0; /* مساحة أعلى لتعويض الـ Navbar */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+
+  /* يظهر بعد الـ Navbar */
+  visibility: hidden;
+  opacity: 0;
+  animation: showContent 1.5s linear forwards;
+  animation-delay: 1.6s;
+}
+
+@keyframes showContent{
+  100%{
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
+/* النصوص */
+.home-info h1{
+  font-size: 55px;
+  line-height: 1.1;
+}
+.role{     /* h2 */
+  margin-top: -10px;
+  display: inline-block; /* حتى يأخذ عرض النص فقط */
+}
+.home-info p{
+  margin: 10px 0 25px;
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+/* زر + سوشيال */
+.btn-sci{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.btn{
+  display: inline-block;
+  padding: 10px 30px;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+  color: #0a0a0a;
+  border-radius: 40px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0,255,106,.18);
+  transition: .35s;
+}
+.btn:hover{
+  background: transparent;
+  color: var(--fg);
+  box-shadow: none;
+}
+.sci{
+  margin-left: 20px; /* إزاحة عن الزر */
+  display: flex;
+  align-items: center;
+}
+.sci a{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px; height: 38px;
+  margin: 0 8px;
+  font-size: 20px;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  transition: .35s;
+}
+.sci a:hover{
+  background: var(--accent);
+  color: #0a0a0a;
+  box-shadow: 0 8px 24px rgba(0,255,106,.18);
+}
+
+/* ========== صورة دائرية مع حواف متحركة ========== */
+.home-img{
+  display: grid;
+  place-items: center;
+  flex: 1 1 460px;
+}
+
+.imgBox{
+  position: relative;
+  width: 32vw; height: 32vw;
+  max-width: 500px; max-height: 500px;
+  border-radius: 50%;
+  padding: 5px;              /* مسافة لإظهار الحواف المتحركة */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;          /* إخفاء الزوائد */
+}
+
+/* الحافتان الدائرتان */
+.imgBox::before,
+.imgBox::after{
+  content: "";
+  position: absolute;
+  width: 500px; height: 500px;   /* مثل ما في الشرح */
+  border-radius: 50%;
+  background: conic-gradient(transparent 0deg, transparent 270deg, var(--accent) 360deg);
+  display: flex; align-items: center; justify-content: center;
+  animation: rotateBorder 10s linear infinite;
+}
+.imgBox::after{
+  animation-delay: -5s; /* لتبدو حافتين منفصلتين */
+}
+
+@keyframes rotateBorder{
+  100%{ transform: rotate(360deg); }
+}
+
+/* دائرة تغطي الوسط لخداع الحدود وإظهارها فقط حول الحواف */
+.imgItem{
+  position: relative;
+  width: 100%; height: 100%;
+  border-radius: 50%;
+  background: var(--bg);        /* نفس لون الخلفية الرئيسية */
+  z-index: 1;
+  overflow: hidden;
+  border: 5px solid var(--bg);  /* لإخفاء أي حافة داخلية سوداء */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imgItem img{
+  position: absolute;
+  display: block;
+  width: 85%;
+  object-fit: cover;
+  top: 30px;                    /* إنزال بسيط للرأس */
+  left: 50%;
+  transform: translateX(-50%);
+  mix-blend-mode: lighten;      /* تأثير دمج أنيق كما بالشرح */
+}
+
+/* ========== أنيميشن النص المتغيّر ========== */
+.role span{
+  position: relative;
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent);
+  overflow: visible;
+
+  /* تناوب الظهور: 16s / 4 عناصر = 4s لكل عنصر */
+  animation: displayText 16s linear infinite;
+  animation-delay: calc(-4s * var(--i)); /* نبدأ من Frontend Developer */
+}
+
+/* النص الملوّن المتحرك (قبل العنصر) */
+.role span::before{
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  width: 0;
+  color: var(--accent);
+  border-right: 2px solid var(--accent);
+  white-space: nowrap;
+  overflow: hidden;
+  animation: fillText 4s linear infinite;
+}
+
+/* كل Span له نفس مدة المسح، لكنه يتأخر وفق الدور */
+.role span[style*="--i:4"]::before{ animation-delay: 0s; }
+.role span[style*="--i:3"]::before{ animation-delay: 0s; }
+.role span[style*="--i:2"]::before{ animation-delay: 0s; }
+.role span[style*="--i:1"]::before{ animation-delay: 0s; }
+
+/* إظهار/إخفاء عبر الشفافية (بديل عملي لـ display في keyframes) */
+@keyframes displayText{
+  0%, 24%   { opacity: 1; pointer-events: auto; }
+  25%, 100% { opacity: 0; pointer-events: none; }
+}
+
+/* مسح/تلوين النص */
+@keyframes fillText{
+  0%, 10%   { width: 0; }
+  70%, 90%  { width: 100%; }
+  100%      { width: 0; }
+}
+
+/* ========== تجاوبية بسيطة ========== */
+@media (max-width: 1024px){
+  .home{ gap: 32px; }
+  .home-info h1{ font-size: 46px; }
+  .imgBox{ width: 44vw; height: 44vw; }
+}
+@media (max-width: 768px){
+  .navbar{ padding: 18px 6%; }
+  .home{
+    padding-top: 110px;
+    flex-direction: column;
+    text-align: center;
+  }
+  .home-info p{ margin-left: auto; margin-right: auto; }
+  .btn-sci{ justify-content: center; }
+  .imgBox{ width: 70vw; height: 70vw; }
+}
+
+/* ===== الأقسام العامة ===== */
+.section{
+  padding: 80px 9%;
+  text-align: center;
+}
+.section .title{
+  font-size: 36px;
+  margin-bottom: 25px;
+  color: var(--accent);
+}
+
+/* About */
+.about p{
+  max-width: 700px;
+  margin: auto;
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* Resume / CV */
+.resume-content{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+  gap: 40px;
+  margin-bottom: 50px;
+}
+.resume-box h3{
+  color: var(--accent);
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+.resume-box ul{
+  list-style: none;
+  padding: 0;
+}
+.resume-box li{
+  background: #1a1f27;
+  margin-bottom: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: left;
+  transition: .3s;
+}
+.resume-box li:hover{
+  background: var(--accent);
+  color: #0a0a0a;
+}
+.resume-box h4{
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+.resume-box span{
+  font-size: 14px;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* Portfolio */
+.portfolio-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 20px;
+}
+.portfolio-grid .item{
+  background: #1a1f27;
+  padding: 40px;
+  border-radius: 10px;
+  transition: .3s;
+}
+.portfolio-grid .item:hover{
+  background: var(--accent);
+  color: #0a0a0a;
+}
+
+/* Services */
+.service-list{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+  gap: 20px;
+}
+.service-list .card{
+  background: #1a1f27;
+  padding: 30px;
+  border-radius: 12px;
+  transition: .3s;
+}
+.service-list .card:hover{
+  background: var(--accent);
+  color: #0a0a0a;
+}
+
+/* Contact */
+.contact-form{
+  max-width: 600px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.contact-form input,
+.contact-form textarea{
+  padding: 12px 15px;
+  border: 1px solid #333;
+  border-radius: 8px;
+  background: #12151c;
+  color: var(--fg);
+  resize: none;
+}
+.contact-form button{
+  align-self: center;
+}
+
+/* Footer */
+.footer{
+  background: #0a0d12;
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+  margin-top: 40px;
+}
+
+
+
+
+
